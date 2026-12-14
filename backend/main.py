@@ -1,3 +1,4 @@
+from backend.services.arxiv_service import search_arxiv_papers
 from backend.services.question_generator import generate_research_questions
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
@@ -51,4 +52,18 @@ def submit_research(request: ResearchRequest):
         "research_questions": questions,
         "total_questions": len(questions),
         "status": "ready_for_research"
+    }
+
+@app.get("/papers")
+def get_research_papers(topic: str, max_results: int = 5):
+
+    papers = search_arxiv_papers(
+        topic=topic,
+        max_results=max_results
+    )
+
+    return {
+        "topic": topic,
+        "total_papers": len(papers),
+        "papers": papers
     }
