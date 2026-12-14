@@ -1,0 +1,36 @@
+
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.so
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Mac system files
+.DS_Store
+
+# IDE settings
+.idea/
+
+# Testing and temporary files
+.pytest_cache/
+.coverage
+
+# AI models and large files
+*.safetensors
+*.pth
+*.pt
+*.onnx
+*.bin
+
+# Local vector database
+chroma_db/
+
+# Research documents
+research_papers/*.pdf
