@@ -1,4 +1,4 @@
-
+from backend.services.question_generator import generate_research_questions
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
@@ -43,9 +43,12 @@ def submit_research(request: ResearchRequest):
 
     topic = request.topic.strip()
 
+    questions = generate_research_questions(topic)
+
     return {
-        "message": "Research topic received successfully!",
+        "message": "Research plan generated successfully!",
         "topic": topic,
+        "research_questions": questions,
+        "total_questions": len(questions),
         "status": "ready_for_research"
     }
-
