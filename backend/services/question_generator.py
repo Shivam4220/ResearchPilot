@@ -2,7 +2,7 @@
 def generate_research_questions(topic: str):
 
     questions = [
-        f"What is {topic} and what are its key concepts?",
+        f"What does {topic} involve, and what are its key concepts?",
         f"What are the major applications of {topic}?",
         f"What are the benefits and advantages of {topic}?",
         f"What are the challenges and limitations of {topic}?",
