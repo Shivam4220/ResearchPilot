@@ -1,3 +1,6 @@
+from dotenv import load_dotenv
+
+load_dotenv()
 from backend.services.arxiv_service import search_arxiv_papers
 from backend.services.question_generator import generate_research_questions
 from fastapi import FastAPI
@@ -38,21 +41,37 @@ def health_check():
     }
 
 
+
 # Research topic submission route
 @app.post("/research")
 def submit_research(request: ResearchRequest):
 
     topic = request.topic.strip()
 
-    questions = generate_research_questions(topic)
+    # Step 1: Retrieve research papers from arXiv
+    papers = search_arxiv_papers(
+        topic=topic,
+        max_results=5
+    )
 
+    # Step 2: Generate research questions using Gemini
+    questions = generate_research_questions(
+        topic,
+        papers
+    )
+
+    # Step 3: Return the research plan
     return {
         "message": "Research plan generated successfully!",
         "topic": topic,
+        "total_papers": len(papers),
+        "papers": papers,
         "research_questions": questions,
         "total_questions": len(questions),
         "status": "ready_for_research"
     }
+
+
 
 @app.get("/papers")
 def get_research_papers(topic: str, max_results: int = 5):

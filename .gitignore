@@ -34,3 +34,6 @@ chroma_db/
 
 # Research documents
 research_papers/*.pdf
+
+
+.env

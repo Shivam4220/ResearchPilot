@@ -1,4 +1,6 @@
+from dotenv import load_dotenv
 
+load_dotenv()
 from backend.services.arxiv_service import search_arxiv_papers
 
 from backend.services.question_generator import (
